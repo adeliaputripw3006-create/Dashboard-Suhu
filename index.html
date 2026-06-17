@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Monitoring Air</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="sidebar-icon">☰</div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h2>Dashboard</h2>
+        <div class="header-right">
+            <div class="status-online">
+                Status Sistem : <span class="dot">●</span> <span class="online-text">ONLINE</span>
+            </div>
+            <div class="header-date">
+                <span>📅</span>
+                <div>
+                    <div id="tanggal">12 Juni 2026</div>
+                    <div id="jam">10:25:30</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- KPI CARDS -->
+    <div class="cards">
+
+        <div class="card">
+            <div class="card-top">
+                <div class="card-icon blue">🌡️</div>
+                <div class="card-label">SUHU UDARA</div>
+            </div>
+            <div class="card-value" id="suhu">-- °C</div>
+            <div class="badge badge-blue" id="statusSuhu">Normal</div>
+            <div class="card-update">Update : <span id="updateSuhu">--:--:--</span></div>
+        </div>
+
+        <div class="card">
+            <div class="card-top">
+                <div class="card-icon green">💧</div>
+                <div class="card-label">KELEMBAPAN</div>
+            </div>
+            <div class="card-value" id="humidity">-- %</div>
+            <div class="badge badge-green" id="statusHumidity">Normal</div>
+            <div class="card-update">Update : <span id="updateHumidity">--:--:--</span></div>
+        </div>
+
+        <div class="card">
+            <div class="card-top">
+                <div class="card-icon yellow">🌊</div>
+                <div class="card-label">TINGGI AIR</div>
+            </div>
+            <div class="card-value" id="tinggiAir">-- cm</div>
+            <div class="badge badge-yellow" id="statusTinggi">--</div>
+            <div class="card-update">Update : <span id="updateTinggi">--:--:--</span></div>
+        </div>
+
+        <div class="card card-danger">
+            <div class="card-top">
+                <div class="card-icon red">⚠️</div>
+                <div class="card-label-danger">STATUS BANJIR</div>
+            </div>
+            <div class="card-value-danger" id="statusBanjir">--</div>
+            <div class="card-sub" id="subStatusBanjir">--</div>
+            <div class="card-update">Update : <span id="updateBanjir">--:--:--</span></div>
+        </div>
+
+    </div>
+
+    <!-- ROW 2 -->
+    <div class="row2">
+
+        <!-- GRAFIK -->
+        <div class="chart-box">
+            <div class="chart-header">
+                <h3>Grafik Ketinggian Air <span>(cm)</span></h3>
+                <select id="filterJam" onchange="filterGrafik()">
+                    <option value="6">6 Jam Terakhir</option>
+                    <option value="12">12 Jam Terakhir</option>
+                    <option value="24">24 Jam Terakhir</option>
+                </select>
+            </div>
+            <canvas id="grafikAir"></canvas>
+        </div>
+
+        <!-- PIE CHART -->
+        <div class="pie-box">
+            <h3>Persentase Status</h3>
+            <canvas id="pieChart"></canvas>
+            <div class="pie-legend">
+                <div><span class="dot-green">■</span> Normal <span id="pctNormal">0%</span></div>
+                <div><span class="dot-yellow">■</span> Waspada <span id="pctWaspada">0%</span></div>
+                <div><span class="dot-red">■</span> Bahaya <span id="pctBahaya">0%</span></div>
+            </div>
+        </div>
+
+        <!-- STATUS KETINGGIAN -->
+        <div class="status-box">
+            <h3>Status Ketinggian Air</h3>
+            <div class="status-item green">
+                <span class="status-icon">✅</span>
+                <div>
+                    <div class="status-range">0 - 20 cm</div>
+                    <div class="status-name">NORMAL</div>
+                    <div class="status-desc">Aman</div>
+                </div>
+            </div>
+            <div class="status-item yellow">
+                <span class="status-icon">⚠️</span>
+                <div>
+                    <div class="status-range">21 - 40 cm</div>
+                    <div class="status-name">WASPADA</div>
+                    <div class="status-desc">Siaga</div>
+                </div>
+            </div>
+            <div class="status-item red">
+                <span class="status-icon">⚠️</span>
+                <div>
+                    <div class="status-range">> 40 cm</div>
+                    <div class="status-name">BAHAYA</div>
+                    <div class="status-desc">Risiko Banjir</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ROW 3 -->
+    <div class="row3">
+
+        <!-- TABEL RIWAYAT -->
+        <div class="table-box">
+            <h3>Riwayat Data Terakhir</h3>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Waktu</th>
+                            <th>Suhu (°C)</th>
+                            <th>Kelembapan (%)</th>
+                            <th>Tinggi Air (cm)</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelRiwayat"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- PERANGKAT -->
+        <div class="device-box">
+            <h3>Perangkat</h3>
+            <div class="device-item">
+                <span>ESP32</span>
+                <span class="badge-online">Online</span>
+            </div>
+            <div class="device-item">
+                <span>Sensor DHT11</span>
+                <span class="badge-online">Online</span>
+            </div>
+            <div class="device-item">
+                <span>Sensor Ultrasonik</span>
+                <span class="badge-online">Online</span>
+            </div>
+            <button class="refresh-btn" onclick="fetchData()">🔄 Refresh Data</button>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
